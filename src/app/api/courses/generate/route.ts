@@ -9,7 +9,7 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { FOCUS_MAX_CHARS, safeText, sanitizeFileName, TOPIC_MAX_CHARS } from "@/lib/security/sanitize";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 const LevelSchema = z.enum(["iniciante", "intermediario", "avancado"]).default("iniciante");
 

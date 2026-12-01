@@ -25,7 +25,8 @@
 >
 > 1. **Baixe** o `EstudoPath-1.0.0-Portable.exe` na página de [Releases](https://github.com/benchior-jpg/estudopath/releases/latest). Não precisa instalar nem ter permissão de administrador.
 > 2. **Dê dois cliques.** Na primeira abertura, o app leva alguns segundos para se preparar. Clique em **Carregar Trilha Demo** e já pode estudar, sem chave nenhuma.
-> 3. **(Opcional)** Para gerar trilhas de **qualquer assunto ou PDF**, pegue uma [chave gratuita do Gemini](https://aistudio.google.com/apikey) e cole em **Personalização ⚙️ → Chave de IA**. A chave fica salva só no seu computador.
+> 3. **Gere trilhas de qualquer assunto ou PDF na hora**, sem cadastro, sem chave e sem pagar nada: o app já vem com uma IA gratuita embutida (e, se ela estiver fora do ar, monta a trilha a partir da Wikipédia ou do texto do próprio PDF).
+> 4. **(Opcional)** Para mais qualidade e para ler **PDFs escaneados**, cole uma [chave gratuita do Gemini](https://aistudio.google.com/apikey) em **Personalização ⚙️ → Chave de IA**. A chave fica salva só no seu computador.
 
 > [!NOTE]
 > **Aviso do Windows SmartScreen:** o `.exe` é open-source e não tem certificado de assinatura pago, então o Windows pode mostrar *"O Windows protegeu o computador"*. Clique em **Mais informações → Executar assim mesmo**. O código-fonte completo está neste repositório e o hash SHA-256 do arquivo vem nas notas da Release.

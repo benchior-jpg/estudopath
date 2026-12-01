@@ -27,7 +27,12 @@ type Inspection = {
   fromCache: boolean;
 };
 
-export type AiStatus = { configured: boolean; primaryModel: string; keyType: "vertex" | "studio" | "none" };
+export type AiStatus = {
+  configured: boolean;
+  engine: "gemini" | "free";
+  primaryModel: string;
+  keyType: "vertex" | "studio" | "none";
+};
 
 const STEPS = {
   topic: ["Estruturando unidades e questões...", "Salvando trilha..."],
@@ -147,14 +152,15 @@ export function CourseCreator({ aiStatus }: { aiStatus: AiStatus }) {
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-xl font-black text-ink">Criar Nova Trilha</h2>
         <span
-          className={cn(
-            "flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-bold",
-            aiStatus.configured ? "bg-subtle text-soft" : "bg-streak-soft text-streak-ink",
-          )}
-          title={aiStatus.configured ? "Modelo de IA configurado" : "Sem GEMINI_API_KEY: só a Trilha Demo funciona"}
+          className="flex items-center gap-1 rounded-lg bg-subtle px-2 py-0.5 text-xs font-bold text-soft"
+          title={
+            aiStatus.configured
+              ? "Usando sua chave do Gemini"
+              : "IA gratuita, sem chave. Uma chave do Gemini (opcional) melhora a qualidade e lê PDFs escaneados."
+          }
         >
           <Bot className="size-3.5" />
-          {aiStatus.configured ? aiStatus.primaryModel : "IA não configurada"}
+          {aiStatus.configured ? aiStatus.primaryModel : "IA gratuita"}
         </span>
       </div>
 
@@ -268,8 +274,9 @@ export function CourseCreator({ aiStatus }: { aiStatus: AiStatus }) {
                 {inspection?.isLikelyScanned && (
                   <p className="mt-3 flex gap-2 rounded-xl bg-streak-soft p-3 text-sm text-streak-ink">
                     <AlertTriangle className="size-5 shrink-0" />
-                    Este PDF parece escaneado (pouco texto selecionável). O arquivo inteiro será enviado à IA para
-                    leitura visual (multimodal), então o intervalo de páginas não se aplica e a qualidade pode variar.
+                    {aiStatus.configured
+                      ? "Este PDF parece escaneado (pouco texto selecionável). O arquivo inteiro será enviado à IA para leitura visual (multimodal), então o intervalo de páginas não se aplica e a qualidade pode variar."
+                      : "Este PDF parece escaneado (imagem, sem texto selecionável). A IA gratuita só lê PDFs com texto; para este arquivo, cole uma chave gratuita do Gemini em Personalização → Chave de IA."}
                   </p>
                 )}
 

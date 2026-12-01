@@ -182,8 +182,9 @@ function AiKeySection({ settings }: { settings: Settings }) {
         <p className="font-extrabold text-ink">Chave de IA (Opcional)</p>
       </div>
       <p className="text-sm text-soft">
-        A <strong>Trilha Demo</strong> funciona agora mesmo, sem chave. Para gerar trilhas de qualquer assunto ou PDF, cole
-        uma chave gratuita do Google AI Studio. Ela fica salva só neste computador.
+        Sem chave, o app já gera trilhas de qualquer assunto ou PDF com uma <strong>IA gratuita</strong>. Se quiser mais
+        qualidade e leitura de PDFs escaneados, cole uma chave gratuita do Google AI Studio. Ela fica salva só neste
+        computador.
       </p>
       <a
         href="https://aistudio.google.com/apikey"

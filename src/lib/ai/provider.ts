@@ -47,11 +47,24 @@ async function readAiConfig(): Promise<AiConfig> {
   return { apiKey: envKey || custom.apiKey || "", models: [...new Set([primary, ...fallbacks])] };
 }
 
-/** Estado da configuração da IA, sem expor nenhum caractere da chave. */
-export async function getAiStatus(): Promise<{ configured: boolean; primaryModel: string; keyType: KeyType }> {
+export async function hasGeminiKey(): Promise<boolean> {
+  return (await readAiConfig()).apiKey.length > 0;
+}
+
+/**
+ * Estado da configuração da IA, sem expor nenhum caractere da chave.
+ * `configured` diz se há chave do Gemini; sem ela o app usa a IA gratuita (engine "free").
+ */
+export async function getAiStatus(): Promise<{
+  configured: boolean;
+  engine: "gemini" | "free";
+  primaryModel: string;
+  keyType: KeyType;
+}> {
   const { apiKey, models } = await readAiConfig();
   return {
     configured: apiKey.length > 0,
+    engine: apiKey ? "gemini" : "free",
     primaryModel: models[0],
     keyType: !apiKey ? "none" : isVertexAiKey(apiKey) ? "vertex" : "studio",
   };

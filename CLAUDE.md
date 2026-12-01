@@ -17,6 +17,7 @@ Aplicativo web estilo Duolingo que transforma qualquer assunto digitado ou PDF e
 - **Validação:** Zod v4 (`z.toJSONSchema()` para structured output).
 - **PDF:** `unpdf` só em Route Handlers com `export const runtime = "nodejs"`.
 - **IA:** `@google/genai`. Chave `AIza…` (AI Studio) ou `AQ.…` (Vertex AI, detectada automaticamente; `GEMINI_VERTEXAI=true|false` força). Modelo em `GEMINI_MODEL` (padrão `gemini-3.8-flash`) + `GEMINI_FALLBACK_MODELS` (lista por vírgula). Toda chamada passa por `generateWithRetry` em `src/lib/ai/provider.ts`.
+- **Sem chave (padrão):** `src/lib/ai/generator.ts` encadeia Gemini (se houver chave) → IA gratuita sem chave (`free-provider.ts`, Pollinations, 1 resposta/45 s por IP e saída cortada em ~6 mil caracteres, por isso pede só um resumo "termo | frase") → `local-generator.ts`, que monta as 5 questões a partir de texto real (fatos da IA, Wikipédia PT para temas ou o texto do PDF). PDF escaneado exige chave do Gemini.
 - **Repetição espaçada:** `ts-fsrs` (Node ≥ 24 usa a v6; abaixo disso, `ts-fsrs@^5`).
 - **Efeitos:** `canvas-confetti` (respeita animações reduzidas).
 

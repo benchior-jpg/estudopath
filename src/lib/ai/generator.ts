@@ -1,7 +1,9 @@
 import type { ContentListUnion } from "@google/genai";
 import { z } from "zod";
 import { chunkTextForCourse } from "@/lib/pdf/extractor";
-import { generateWithRetry } from "./provider";
+import { generateWithFreeAi } from "./free-provider";
+import { buildCourseFromFacts, buildCourseFromText, fetchTopicText, LocalGenerationError, parseFactSheet } from "./local-generator";
+import { generateWithRetry, hasGeminiKey } from "./provider";
 import { type GeneratedCourse, GeneratedCourseSchema } from "./schemas";
 
 export const MAX_SCANNED_PDF_BYTES = 10 * 1024 * 1024;
@@ -50,7 +52,9 @@ const LEVEL_LABEL: Record<Difficulty, string> = {
   avancado: "avançado",
 };
 
-function buildContents(input: GenerateInput): ContentListUnion {
+type TextInput = Exclude<GenerateInput, { mode: "pdf_scanned" }>;
+
+function buildTextPrompt(input: TextInput): string {
   const level = `Nível do aluno: ${LEVEL_LABEL[input.level]}.`;
   switch (input.mode) {
     case "topic":
@@ -71,8 +75,13 @@ function buildContents(input: GenerateInput): ContentListUnion {
         chunkTextForCourse(input.text),
         "</material>",
       ].join("\n");
-    case "pdf_scanned":
-      return [
+  }
+}
+
+function buildContents(input: GenerateInput): ContentListUnion {
+  if (input.mode !== "pdf_scanned") return buildTextPrompt(input);
+  const level = `Nível do aluno: ${LEVEL_LABEL[input.level]}.`;
+  return [
         {
           role: "user",
           parts: [
@@ -88,7 +97,6 @@ function buildContents(input: GenerateInput): ContentListUnion {
           ],
         },
       ];
-  }
 }
 
 /** Remove cercas ```json ... ``` caso o modelo as inclua. */
@@ -97,7 +105,7 @@ export function stripCodeFences(text: string): string {
   return match ? match[1] : text.trim();
 }
 
-async function callModel(contents: ContentListUnion): Promise<string> {
+async function callGemini(contents: ContentListUnion): Promise<string> {
   const response = await generateWithRetry((ai, model, abortSignal) =>
     ai.models.generateContent({
       model,
@@ -128,19 +136,14 @@ function validate(raw: string) {
     : { ok: false as const, errors: z.prettifyError(result.error) };
 }
 
-export async function generateCourse(input: GenerateInput): Promise<GeneratedCourse> {
-  if (input.mode === "pdf_scanned" && input.pdfBytes.byteLength > MAX_SCANNED_PDF_BYTES) {
-    throw new GenerationError(
-      "Este PDF parece escaneado e passa do limite de 10 MB para leitura visual pela IA. Envie um arquivo menor (ex.: só as páginas que interessam).",
-    );
-  }
-
-  const first = await callModel(buildContents(input));
+/** Gera com um modelo e faz uma tentativa de reparo devolvendo os erros do Zod. */
+async function generateValidated(call: (contents: ContentListUnion) => Promise<string>, contents: ContentListUnion) {
+  const first = await call(contents);
   const firstTry = validate(first);
   if (firstTry.ok) return firstTry.course;
+  console.warn("[ai] resposta fora do formato; pedindo correção.", firstTry.errors.slice(0, 500));
 
-  // Uma tentativa de reparo: devolvemos o JSON e os erros do Zod ao modelo.
-  const repaired = await callModel(
+  const repaired = await call(
     [
       "O JSON abaixo não passou na validação. Corrija apenas o necessário e devolva a trilha completa.",
       "Erros:",
@@ -155,4 +158,86 @@ export async function generateCourse(input: GenerateInput): Promise<GeneratedCou
   throw new GenerationError(
     `A IA gerou uma trilha fora do formato esperado, mesmo após uma correção. Tente novamente.\n${secondTry.errors}`,
   );
+}
+
+// A saída do nível gratuito é cortada em ~6 mil caracteres: pedimos só um resumo de fatos
+// compacto e o montador local transforma cada fato nos 5 tipos de questão.
+const FREE_FACTS_INSTRUCTION = `Você é um professor que prepara resumos de estudo em português do Brasil.
+Escreva SOMENTE linhas neste formato, sem markdown e sem comentários:
+TITULO: <título curto da trilha>
+DESCRICAO: <uma frase sobre a trilha>
+UNIDADE: <título da unidade>
+<termo-chave> | <frase curta e correta (até 140 caracteres) que contém o termo-chave exatamente como escrito>
+Regras:
+- 3 unidades em ordem didática, cada uma com 8 fatos.
+- O termo-chave tem 1 a 3 palavras e aparece literalmente na frase; use termos diferentes em cada fato.
+- Só fatos verdadeiros. Quando houver material, use apenas o que está nele.`;
+
+/** IA gratuita → resumo de fatos → trilha montada localmente. */
+async function generateWithFreeFacts(input: TextInput): Promise<GeneratedCourse> {
+  const level = `Nível do aluno: ${LEVEL_LABEL[input.level]}.`;
+  const prompt =
+    input.mode === "topic"
+      ? [`Tema: "${input.topic}".`, level, input.goal ? `Objetivo do aluno: ${input.goal}` : ""].filter(Boolean).join("\n")
+      : [`Resuma o material abaixo em fatos.`, level, "<material>", chunkTextForCourse(input.text, 12000), "</material>"].join("\n");
+  const fallbackTitle = input.mode === "topic" ? input.topic : input.fileName?.replace(/\.pdf$/i, "") || "Meu PDF";
+  const sheet = parseFactSheet(await generateWithFreeAi(FREE_FACTS_INSTRUCTION, prompt), fallbackTitle);
+  return buildCourseFromFacts(sheet);
+}
+
+/** Último recurso: trilha montada localmente a partir de texto real (Wikipédia ou PDF). */
+async function generateLocally(input: TextInput): Promise<GeneratedCourse> {
+  try {
+    if (input.mode === "topic") {
+      const { title, text } = await fetchTopicText(input.topic);
+      return buildCourseFromText({
+        title,
+        text,
+        description: `Trilha sobre ${title} montada a partir da Wikipédia em português.`,
+      });
+    }
+    const title = input.fileName?.replace(/\.pdf$/i, "") || "Meu PDF";
+    return buildCourseFromText({ title, text: input.text, description: `Trilha montada a partir do PDF "${title}".` });
+  } catch (error) {
+    if (error instanceof LocalGenerationError) throw new GenerationError(error.message);
+    throw error;
+  }
+}
+
+/**
+ * Cadeia de geração, sem exigir nada do usuário:
+ * 1. Gemini, se houver chave (melhor qualidade; único que lê PDF escaneado);
+ * 2. IA gratuita sem chave;
+ * 3. gerador local a partir do texto real (Wikipédia para temas, texto do PDF).
+ */
+export async function generateCourse(input: GenerateInput): Promise<GeneratedCourse> {
+  if (input.mode === "pdf_scanned" && input.pdfBytes.byteLength > MAX_SCANNED_PDF_BYTES) {
+    throw new GenerationError(
+      "Este PDF parece escaneado e passa do limite de 10 MB para leitura visual pela IA. Envie um arquivo menor (ex.: só as páginas que interessam).",
+    );
+  }
+
+  if (input.mode === "pdf_scanned") {
+    if (!(await hasGeminiKey())) {
+      throw new GenerationError(
+        "Este PDF é escaneado (imagem, sem texto selecionável). Para lê-lo é preciso uma chave gratuita do Gemini em Personalização → Chave de IA. PDFs com texto e temas livres funcionam sem chave.",
+      );
+    }
+    return generateValidated(callGemini, buildContents(input));
+  }
+
+  if (await hasGeminiKey()) {
+    try {
+      return await generateValidated(callGemini, buildTextPrompt(input));
+    } catch (error) {
+      console.warn("[ai] Gemini falhou; usando a IA gratuita.", error instanceof Error ? error.message : error);
+    }
+  }
+
+  try {
+    return await generateWithFreeFacts(input);
+  } catch (error) {
+    console.warn("[ai] IA gratuita falhou; usando o gerador local.", error instanceof Error ? error.message : error);
+  }
+  return generateLocally(input);
 }
