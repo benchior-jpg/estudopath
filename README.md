@@ -5,6 +5,12 @@
 <br>
 
 [![Download Windows .exe](https://img.shields.io/badge/Download-Windows%20.exe-58cc02?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/benchior-jpg/estudopath/releases/latest)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Electron](https://img.shields.io/badge/Electron-desktop-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org)
+[![Drizzle + SQLite](https://img.shields.io/badge/Drizzle-SQLite%20%2F%20libSQL-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team)
+[![FSRS](https://img.shields.io/badge/FSRS-repeti%C3%A7%C3%A3o%20espa%C3%A7ada-8B5CF6?style=for-the-badge)](https://github.com/open-spaced-repetition/ts-fsrs)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
 **Digite um assunto ou envie um PDF e o EstudoPath monta uma trilha gamificada, com unidades, lições,
 5 tipos de exercício e revisão espaçada automática.**
