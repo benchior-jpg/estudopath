@@ -129,4 +129,4 @@ electron-builder.yml        .exe portátil (servidor em resources/standalone; no
 - `npm run build` — build de produção
 - `npm run validate:demo` — valida a Trilha Demo e o JSON Schema enviado ao Gemini
 - `npm run test:ai` — ping nos modelos (latência) + 1 geração real validada, gravada e apagada
-- `npm run dist:win` — build + `electron-stage/` + `dist-electron/EstudoPath-<versão>-Portable.exe` (sem chave embutida; o usuário cola a dele em Personalização → Chave de IA, salva em `user_stats.custom_gemini_api_key`)
+- `npm run dist:win` — build + `electron-stage/` + `dist-electron/EstudoPath-<versão>-Setup.exe` (instalador, abre rápido) e `-Portable.exe` (sem chave embutida; o usuário cola a dele em Personalização → Chave de IA, salva em `user_stats.custom_gemini_api_key`)

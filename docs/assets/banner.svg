@@ -35,7 +35,7 @@
   <rect width="1280" height="360" fill="url(#glowSky)"/>
 
   <!-- Logo + título -->
-  <g transform="translate(72 74)">
+  <g transform="translate(72 96)">
     <g filter="url(#soft)">
       <rect width="76" height="76" rx="20" fill="#58cc02"/>
       <rect y="70" width="76" height="6" rx="3" fill="#46a302"/>
@@ -49,28 +49,8 @@
     <text x="100" y="58" font-size="64" font-weight="800" letter-spacing="-2" fill="url(#title)">EstudoPath</text>
   </g>
 
-  <text x="72" y="208" font-size="25" font-weight="600" fill="#cbd5e1">Transforme qualquer assunto ou PDF em</text>
-  <text x="72" y="242" font-size="25" font-weight="600" fill="#cbd5e1">trilhas interativas estilo <tspan fill="#6ee7b7">Duolingo</tspan></text>
-
-  <!-- Pills -->
-  <g font-size="14" font-weight="700">
-    <g transform="translate(72 280)">
-      <rect width="150" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.55"/>
-      <text x="75" y="22" text-anchor="middle" fill="#6ee7b7">IA Estruturada</text>
-    </g>
-    <g transform="translate(234 280)">
-      <rect width="230" height="34" rx="17" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.55"/>
-      <text x="115" y="22" text-anchor="middle" fill="#7dd3fc">Repetição Espaçada FSRS</text>
-    </g>
-    <g transform="translate(476 280)">
-      <rect width="186" height="34" rx="17" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.55"/>
-      <text x="93" y="22" text-anchor="middle" fill="#c4b5fd">Áudio Psicoacústico</text>
-    </g>
-    <g transform="translate(674 280)">
-      <rect width="136" height="34" rx="17" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.55"/>
-      <text x="68" y="22" text-anchor="middle" fill="#fcd34d">Windows .exe</text>
-    </g>
-  </g>
+  <text x="72" y="236" font-size="25" font-weight="600" fill="#cbd5e1">Transforme qualquer assunto ou PDF em</text>
+  <text x="72" y="270" font-size="25" font-weight="600" fill="#cbd5e1">trilhas interativas estilo <tspan fill="#6ee7b7">Duolingo</tspan></text>
 
   <!-- PDF virando lições -->
   <g transform="translate(868 66)" filter="url(#soft)">
