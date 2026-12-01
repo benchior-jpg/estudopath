@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif">
+  <title>EstudoPath: transforme qualquer assunto ou PDF em trilhas interativas estilo Duolingo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="glowGreen" cx="0.78" cy="0.35" r="0.45">
+      <stop offset="0" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSky" cx="0.12" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#334155" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <rect width="1280" height="360" fill="url(#glowGreen)"/>
+  <rect width="1280" height="360" fill="url(#glowSky)"/>
+
+  <!-- Logo + título -->
+  <g transform="translate(72 74)">
+    <g filter="url(#soft)">
+      <rect width="76" height="76" rx="20" fill="#58cc02"/>
+      <rect y="70" width="76" height="6" rx="3" fill="#46a302"/>
+    </g>
+    <g transform="translate(12 10) scale(0.1)" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M256 392V236"/>
+      <path d="M256 268c0-64-46-106-118-106 0 70 46 112 118 106z" fill="#fff"/>
+      <path d="M256 236c0-72 50-120 128-120 0 78-50 126-128 120z" fill="#fff"/>
+      <path d="M168 392h176"/>
+    </g>
+    <text x="100" y="58" font-size="64" font-weight="800" letter-spacing="-2" fill="url(#title)">EstudoPath</text>
+  </g>
+
+  <text x="72" y="208" font-size="25" font-weight="600" fill="#cbd5e1">Transforme qualquer assunto ou PDF em</text>
+  <text x="72" y="242" font-size="25" font-weight="600" fill="#cbd5e1">trilhas interativas estilo <tspan fill="#6ee7b7">Duolingo</tspan></text>
+
+  <!-- Pills -->
+  <g font-size="14" font-weight="700">
+    <g transform="translate(72 280)">
+      <rect width="150" height="34" rx="17" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.55"/>
+      <text x="75" y="22" text-anchor="middle" fill="#6ee7b7">IA Estruturada</text>
+    </g>
+    <g transform="translate(234 280)">
+      <rect width="230" height="34" rx="17" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <text x="115" y="22" text-anchor="middle" fill="#7dd3fc">Repetição Espaçada FSRS</text>
+    </g>
+    <g transform="translate(476 280)">
+      <rect width="186" height="34" rx="17" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.55"/>
+      <text x="93" y="22" text-anchor="middle" fill="#c4b5fd">Áudio Psicoacústico</text>
+    </g>
+    <g transform="translate(674 280)">
+      <rect width="136" height="34" rx="17" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.55"/>
+      <text x="68" y="22" text-anchor="middle" fill="#fcd34d">Windows .exe</text>
+    </g>
+  </g>
+
+  <!-- PDF virando lições -->
+  <g transform="translate(868 66)" filter="url(#soft)">
+    <path d="M0 8a8 8 0 0 1 8-8h54l26 26v90a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#f1f5f9"/>
+    <path d="M62 0v18a8 8 0 0 0 8 8h18" fill="#cbd5e1"/>
+    <rect x="12" y="40" width="52" height="6" rx="3" fill="#94a3b8"/>
+    <rect x="12" y="54" width="62" height="6" rx="3" fill="#cbd5e1"/>
+    <rect x="12" y="68" width="44" height="6" rx="3" fill="#cbd5e1"/>
+    <rect x="12" y="92" width="40" height="20" rx="5" fill="#ef4444"/>
+    <text x="32" y="107" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">PDF</text>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.9">
+    <path d="M966 128c40 0 52 30 78 44"/>
+  </g>
+  <g fill="#38bdf8" opacity="0.9">
+    <circle cx="960" cy="60" r="3"/><circle cx="976" cy="84" r="2"/><circle cx="952" cy="38" r="2"/>
+  </g>
+
+  <!-- Trilha serpenteada -->
+  <path d="M1050 176C1150 176 1170 214 1110 236S1010 286 1080 314S1210 318 1214 300" fill="none" stroke="url(#path)" stroke-width="10" stroke-linecap="round" stroke-opacity="0.35"/>
+  <path d="M1050 176C1150 176 1170 214 1110 236S1010 286 1080 314S1210 318 1214 300" fill="none" stroke="url(#path)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
+
+  <g filter="url(#soft)">
+    <!-- concluídos -->
+    <g transform="translate(1050 176)">
+      <circle r="24" fill="#58cc02"/><circle r="24" cy="4" fill="#46a302" opacity="0"/>
+      <path d="M-9 0l6 6 12-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(1138 214)">
+      <circle r="24" fill="#58cc02"/>
+      <path d="M-9 0l6 6 12-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- atual -->
+    <g transform="translate(1062 268)">
+      <circle r="34" fill="none" stroke="#10b981" stroke-width="4" stroke-opacity="0.5"/>
+      <circle r="26" fill="#1cb0f6"/>
+      <path d="M0-12l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L0 6.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z" fill="#fff"/>
+    </g>
+    <!-- bloqueados -->
+    <g transform="translate(1144 316)">
+      <circle r="22" fill="#334155"/>
+      <rect x="-7" y="-2" width="14" height="11" rx="2" fill="#64748b"/>
+      <path d="M-4-2v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#64748b" stroke-width="3"/>
+    </g>
+    <!-- troféu -->
+    <g transform="translate(1214 300)">
+      <circle r="22" fill="#facc15"/>
+      <path d="M-8-9h16v5a8 8 0 0 1-16 0zM-3 4h6v4h4v3H-7v-3h4z" fill="#a16207"/>
+    </g>
+  </g>
+
+  <!-- estrelas -->
+  <g fill="#facc15">
+    <path transform="translate(1196 120) scale(0.9)" d="M0-10l3 6.2 6.8 1-4.9 4.8 1.2 6.8L0 5.6l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/>
+    <path transform="translate(1004 238) scale(0.6)" d="M0-10l3 6.2 6.8 1-4.9 4.8 1.2 6.8L0 5.6l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z" opacity="0.8"/>
+  </g>
+</svg>

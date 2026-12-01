@@ -2,11 +2,11 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-[#58CC02] text-white border-[#46A302] hover:bg-[#61D80A]",
-  secondary: "bg-[#1CB0F6] text-white border-[#1899D6] hover:bg-[#2BB8F7]",
-  danger: "bg-[#FF4B4B] text-white border-[#EA2B2B] hover:bg-[#FF5C5C]",
-  outline: "bg-white text-[#4B4B4B] border-2 border-[#E5E5E5] hover:bg-[#F7F7F7]",
-  locked: "bg-[#E5E5E5] text-[#AFAFAF] border-[#CECECE] cursor-not-allowed",
+  primary: "bg-brand text-white border-brand-edge hover:bg-brand-hover",
+  secondary: "bg-info text-white border-info-edge hover:bg-info-hover",
+  danger: "bg-danger text-white border-danger-edge hover:bg-danger-hover",
+  outline: "bg-surface text-ink-2 border-2 border-line hover:bg-subtle",
+  locked: "bg-line text-mute border-line-strong cursor-not-allowed",
 } as const;
 
 const sizes = {
@@ -37,7 +37,7 @@ export function DuoButton({
       disabled={disabled || isLocked}
       className={cn(
         "inline-flex select-none items-center justify-center gap-2 rounded-2xl border-b-4 font-extrabold uppercase tracking-wide transition-all outline-none",
-        "focus-visible:ring-4 focus-visible:ring-[#1CB0F6]/40",
+        "focus-visible:ring-4 focus-visible:ring-info/40",
         !isLocked && "active:translate-y-1 active:border-b-0",
         "disabled:pointer-events-none",
         disabled && !isLocked && "opacity-50",

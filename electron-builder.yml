@@ -1,0 +1,38 @@
+appId: com.estudopath.desktop
+productName: EstudoPath
+copyright: Copyright © 2026 Gabriel Benício Santos Almeida
+
+directories:
+  # electron/package.json é o app empacotado (sem dependências: só main/preload).
+  app: electron
+  output: dist-electron
+  buildResources: build
+
+files:
+  - "**/*"
+
+# Servidor Next.js fora do .asar: binário nativo do libSQL e unpdf leem arquivos reais.
+extraResources:
+  - from: electron-stage/standalone
+    to: standalone
+  - from: electron-stage/icon.ico
+    to: icon.ico
+
+npmRebuild: false
+# node_modules do servidor é copiado aqui (o electron-builder o descarta de extraResources).
+afterPack: scripts/electron-after-pack.cjs
+asar: true
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: portable
+      arch: [x64]
+
+portable:
+  artifactName: EstudoPath-${version}-Portable.exe
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: EstudoPath-${version}-Setup.exe

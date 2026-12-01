@@ -1,0 +1,10 @@
+{
+  "name": "estudopath-desktop",
+  "productName": "EstudoPath",
+  "version": "1.0.0",
+  "description": "EstudoPath para Windows: trilhas gamificadas de qualquer tema ou PDF.",
+  "author": "Gabriel Benício Santos Almeida",
+  "license": "MIT",
+  "main": "main.cjs",
+  "private": true
+}

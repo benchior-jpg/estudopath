@@ -18,7 +18,12 @@
 /out/
 
 # production
-/build
+/build/*
+!/build/icon.ico
+
+# empacotamento desktop (Electron)
+/dist-electron/
+/electron-stage/
 
 # misc
 .DS_Store
@@ -44,3 +49,11 @@ next-env.d.ts
 # banco SQLite local
 /data/*.db*
 .env.local
+.env
+
+# chaves de assinatura Android/iOS (Capacitor)
+*.keystore
+*.jks
+
+# configurações locais do Claude Code
+.claude/settings.local.json
