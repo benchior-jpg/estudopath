@@ -241,9 +241,20 @@ export function rowToQuestion(q: typeof questions.$inferSelect): GeneratedQuesti
   } as GeneratedQuestion;
 }
 
-/** Questão pronta para o player, com embaralhamento feito no servidor. */
+function shuffled<T>(items: T[]): T[] {
+  return shuffledIndices(items.length).map((i) => items[i]);
+}
+
+/** Questão pronta para o player, com embaralhamento (inclusive das alternativas) feito no servidor. */
 export function toPlayQuestion(q: typeof questions.$inferSelect): PlayQuestion {
   const question = rowToQuestion(q);
+  if (question.type === "multiple_choice") {
+    const order = shuffledIndices(question.options.length);
+    question.options = order.map((i) => question.options[i]);
+    question.correctIndex = order.indexOf(question.correctIndex);
+  } else if (question.type === "cloze") {
+    question.options = shuffled(question.options);
+  }
   const shuffle =
     question.type === "order_steps"
       ? shuffledIndices(question.itemsInCorrectOrder.length)
@@ -278,7 +289,7 @@ export async function getLessonForPlay(lessonId: number): Promise<PlayLesson | n
     title: row.title,
     xpReward: row.xpReward,
     exitHref: `/trilha/${row.courseId}`,
-    questions: qs.map(toPlayQuestion),
+    questions: shuffled(qs.map(toPlayQuestion)),
   };
 }
 
