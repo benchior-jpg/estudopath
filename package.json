@@ -14,7 +14,7 @@
     "icon": "node scripts/generate-icon.mjs",
     "electron:prepare": "node scripts/prepare-electron.mjs",
     "electron:start": "electron electron",
-    "dist:win": "node scripts/prepare-electron.mjs && npx electron-builder --win portable"
+    "dist:win": "node scripts/prepare-electron.mjs && npx electron-builder --win"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

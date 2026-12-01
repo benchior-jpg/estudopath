@@ -8,8 +8,18 @@ directories:
   output: dist-electron
   buildResources: build
 
+# Só o processo principal: o servidor (e suas dependências) vai em resources/standalone.
+# Sem a exclusão, o electron-builder 26 embute o node_modules inteiro do projeto (~450 MB).
 files:
-  - "**/*"
+  - main.cjs
+  - preload.cjs
+  - package.json
+  - "!node_modules{,/**/*}"
+
+# Só os idiomas usados pela interface (os outros ~50 locales somam ~45 MB).
+electronLanguages:
+  - pt-BR
+  - en-US
 
 # Servidor Next.js fora do .asar: binário nativo do libSQL e unpdf leem arquivos reais.
 extraResources:
@@ -26,13 +36,20 @@ asar: true
 win:
   icon: build/icon.ico
   target:
+    # Instalador: extrai uma vez e abre rápido. O portátil extrai tudo para %TEMP% a cada abertura.
+    - target: nsis
+      arch: [x64]
     - target: portable
       arch: [x64]
 
 portable:
   artifactName: EstudoPath-${version}-Portable.exe
 
+# Instala por usuário (sem admin) e mantém os dados em %APPDATA%\EstudoPath ao desinstalar.
 nsis:
-  oneClick: false
-  allowToChangeInstallationDirectory: true
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
   artifactName: EstudoPath-${version}-Setup.exe
